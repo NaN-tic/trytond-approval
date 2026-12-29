@@ -52,6 +52,22 @@ class GroupUser(ModelSQL):
     user = fields.Many2One('res.user', 'User', required=True,
         ondelete='CASCADE')
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.user:
+            parts.append(self.user.rec_name)
+        if self.group:
+            parts.append(self.group.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('user.rec_name', *clause[1:]),
+            ('group.rec_name', *clause[1:]),
+            ]
+
 
 class Request(Workflow, ModelSQL, ModelView):
     'Approval Request'
@@ -195,3 +211,16 @@ class Request(Workflow, ModelSQL, ModelView):
                         'approval.delete_approved_rejected_request',
                         request=request.rec_name))
         super(Request, cls).delete(requests)
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.user:
+            parts.append(self.user.rec_name)
+        if self.state:
+            field = type(self).state
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('user.rec_name', *clause[1:])]
