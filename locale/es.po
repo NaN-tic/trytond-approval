@@ -259,3 +259,15 @@ msgstr "Cancelar"
 msgctxt "view:approval.request:"
 msgid "Reject"
 msgstr "Rechazar"
+
+msgctxt "model:approval.group,string:"
+msgid "Approval Group"
+msgstr "Grupo de aprobación"
+
+msgctxt "model:approval.group-res.user,string:"
+msgid "Approval Group - User"
+msgstr "Grupo de aprobación - Usuario"
+
+msgctxt "model:approval.request,string:"
+msgid "Approval Request"
+msgstr "Petición de aprobación"
